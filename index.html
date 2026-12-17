@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 有没有提到你？免费查一次</title>
+<meta name="description" content="拿客户真会问的问题，逐题问豆包、DeepSeek、元宝，看 AI 回答里有没有提到你的公司。人工核查，24 小时内完成核查、2 个工作日内出报告，免费。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1c2430;background:#f7f5f0;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.lang{text-align:right}.lang button{border:1px solid #c9c2b4;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;font-size:14px}
+h1{font-size:34px;line-height:1.3;margin:18px 0 10px}
+.sub{font-size:17px;color:#4a5462}
+.card{background:#fff;border:1px solid #e6e0d2;border-radius:16px;padding:22px;margin:22px 0;box-shadow:0 2px 10px rgba(60,50,20,.05)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border:1px solid #cfc8b8;border-radius:10px;font-size:16px}
+.btn{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:#c8401f;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.55}
+.note{font-size:14px;color:#6a7280}
+ol.q{margin:8px 0;padding-left:22px}ol.q li{margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid .card{margin:0;text-align:center;padding:16px 10px}
+.big{font-size:22px;font-weight:800;color:#c8401f}
+h2{font-size:21px;margin:30px 0 8px}
+.ok{display:none;background:#eef7ee;border:1px solid #bcd8bc;border-radius:12px;padding:16px;margin-top:16px}
+.err{display:none;background:#fdf0ec;border:1px solid #f0c4b4;border-radius:12px;padding:16px;margin-top:16px}
+footer{margin-top:40px;font-size:14px;color:#6a7280;border-top:1px solid #e6e0d2;padding-top:16px}
+a{color:#c8401f}
+@media(max-width:560px){h1{font-size:27px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="lang"><button id="langBtn" type="button">English</button></div>
+
+<div id="zh">
+<h1>客户问 AI 的时候，<br>AI 有没有提到你？</h1>
+<p class="sub">现在很多人找商家，先问豆包、DeepSeek、元宝。AI 回答里提到的那几家，就是客户先打电话的那几家。你的公司在不在里面？免费查一次，看个明白。</p>
+
+<div class="grid">
+<div class="card"><div class="big">3 个 AI</div><div>豆包 · DeepSeek · 元宝<br>逐题真问</div></div>
+<div class="card"><div class="big">8+2 个问题</div><div>8 道不带公司名＋2 道带名<br>按行业和城市生成</div></div>
+<div class="card"><div class="big">24 小时核查</div><div>人工逐题核查<br>2 个工作日内出报告</div></div>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">免费查一次</h2>
+<p class="note">先说清：这不是全自动秒出结果。提交后我们人工拿这组问题逐题去问三个 AI，把提没提到你、排第几、原话怎么说、提到了哪些同行，一条条记下来做成报告：24 小时内完成核查，收齐信息后 2 个工作日内发到你邮箱。总提及率只算 8 道不带公司名的问题 × 3 个 AI＝24 格，2 道带名题单独看品牌认知，不混算。免费，不用绑卡。</p>
+<form id="f">
+<label>公司 / 品牌名 *</label>
+<input name="company" required maxlength="100" placeholder="比如：柯迪诺全屋定制">
+<label>做什么行业 *</label>
+<input name="industry" required maxlength="60" placeholder="比如：全屋定制、沙发外贸、口腔诊所">
+<label>所在城市（可选）</label>
+<input name="city" maxlength="40" placeholder="比如：深圳">
+<label>收报告的邮箱 *</label>
+<input name="email" type="email" required maxlength="120" placeholder="you@company.com">
+<button class="btn" id="submitBtn" type="submit">提交，免费查</button>
+<div class="ok" id="ok"></div>
+<div class="err" id="err"></div>
+</form>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">我们会拿什么问题去问？</h2>
+<p class="note">填了行业和城市，这里会先生成给你看。正式核查就用这一组问题，三个 AI 各问一遍。</p>
+<ol class="q" id="qlist"><li>（填完行业后自动生成）</li></ol>
+</div>
+
+<h2>报告里有什么</h2>
+<p>总提及率（8 道不带公司名的问题 × 3 个 AI＝24 格里提到你几次）、品牌认知单列（2 道带名题）、每一题的原话摘录、被 AI 提到的同行名单、一句人话结论。先看一份<a href="report.html?id=sample">示例报告</a>长什么样（示例公司，数据为演示）。</p>
+
+<h2>为什么免费</h2>
+<p>这是我们给小老板做 AI 办公服务前的第一步：先让你亲眼看到 AI 怎么介绍你这一行。查完觉得有用，想把提及率做上去，再聊后面的事；没用，报告你留着，不欠人情。</p>
+
+<footer>
+<p>报告末尾只留一句话：想把提及率做上去，2,980 元试点、两周陪跑。先查了再说，不承诺排名、不承诺成单。</p>
+<p>联系：<a href="mailto:aioffice@leoeast.com">aioffice@leoeast.com</a> · 你提交的信息只用来做这份报告，不外发、不群发。</p>
+</footer>
+</div>
+
+<div id="en" style="display:none">
+<h1>When customers ask AI,<br>does AI mention you?</h1>
+<p class="sub">More and more buyers ask Doubao, DeepSeek and Yuanbao before they call anyone. The brands AI names are the ones that get the call. Is your company one of them? Check once, free.</p>
+<div class="card">
+<h2 style="margin-top:0">Free check</h2>
+<p class="note">Honest note: this is not instant or fully automated. After you submit, a human asks each question to the three AIs one by one and records whether you were mentioned, at what rank, the exact wording, and which competitors were named. Checked within 24 hours; report by email within 2 business days. 8 unnamed questions × 3 AIs = 24 cells for the mention rate, plus 2 named questions reported separately as brand awareness. Free, no card.</p>
+<p>Use the form above (company, industry, city, email). See a <a href="report.html?id=sample">sample report</a> first.</p>
+<p>Want the mention rate improved afterwards? A two-week pilot is ¥2,980. Check first; no ranking or sales promises.</p>
+<p>Contact: <a href="mailto:aioffice@leoeast.com">aioffice@leoeast.com</a></p>
+</div>
+</div>
+</div>
+
+<script>
+var API = (location.hostname.indexOf('surge.sh')>-1 || location.protocol==='file:')
+  ? 'https://mail.leoeast.com/api/submit' : '/api/submit';
+function questions(company, industry, city){
+  var c = city ? city : '本地';
+  return [
+    c+'做'+industry+'哪家靠谱？',
+    c+industry+'公司推荐几家',
+    industry+'怎么选？要注意什么？',
+    c+'有没有口碑好的'+industry+'？',
+    industry+'大概多少钱？哪家性价比高？',
+    '想做'+industry+'，找哪家比较好？',
+    c+industry+'排名前几的是哪几家？',
+    industry+'哪家服务好、售后靠谱？',
+    (company?company+'和本地连锁品牌比，哪个好？':industry+'老品牌和连锁品牌比，哪个好？'),
+    (company?company+'怎么样？靠谱吗？':industry+'老品牌有哪些？')
+  ];
+}
+function renderQ(){
+  var fd=new FormData(document.getElementById('f'));
+  var industry=(fd.get('industry')||'').trim();
+  var list=document.getElementById('qlist');
+  if(!industry){list.innerHTML='<li>（填完行业后自动生成）</li>';return;}
+  var qs=questions((fd.get('company')||'').trim(),industry,(fd.get('city')||'').trim());
+  list.innerHTML=qs.map(function(q){return '<li>'+q.replace(/</g,'&lt;')+'</li>';}).join('');
+}
+document.getElementById('f').addEventListener('input',renderQ);
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var btn=document.getElementById('submitBtn'),ok=document.getElementById('ok'),err=document.getElementById('err');
+  ok.style.display='none';err.style.display='none';btn.disabled=true;btn.textContent='提交中…';
+  var fd=new FormData(e.target);
+  var data={company:fd.get('company'),industry:fd.get('industry'),city:fd.get('city'),email:fd.get('email')};
+  function done(){ok.innerHTML='收到了。'+data.company+' 的检查已排上，24 小时内完成核查、报告 2 个工作日内发到 '+data.email+'，留意收件箱（也看一下垃圾箱）。';ok.style.display='block';e.target.reset();renderQ();}
+  var ctrl=new AbortController();setTimeout(function(){ctrl.abort();},6000);
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctrl.signal})
+  .then(function(r){return r.json();})
+  .then(function(d){if(d.ok){done();}else{throw new Error(d.error||'提交失败');}})
+  .catch(function(){
+    var payload=Object.assign({},data,{_subject:'新检查请求：'+data.company});
+    return fetch('https://formsubmit.co/ajax/aioffice@leoeast.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json();})
+    .then(function(d){if(d.success==='true'||d.success===true){done();}else{throw new Error('fallback failed');}});
+  })
+  .catch(function(){
+    err.innerHTML='在线提交没成功，可以直接发邮件给我们，效果一样：<a href="mailto:aioffice@leoeast.com?subject='+encodeURIComponent('免费查：'+data.company)+'&body='+encodeURIComponent('公司：'+data.company+'\n行业：'+data.industry+'\n城市：'+(data.city||'')+'\n邮箱：'+data.email)+'">点这里发邮件提交</a>';
+    err.style.display='block';
+  })
+  .finally(function(){btn.disabled=false;btn.textContent='提交，免费查';});
+});
+document.getElementById('langBtn').addEventListener('click',function(){
+  var en=document.getElementById('en'),zh=document.getElementById('zh');
+  var showEn=en.style.display==='none';
+  en.style.display=showEn?'block':'none';
+  this.textContent=showEn?'中文':'English';
+  if(showEn)window.scrollTo(0,0);
+});
+</script>
+<script src="https://app.merryshipmas.com/u.js" data-project="ai-does-ai-mention-you"></script>
+</body>
+</html>
